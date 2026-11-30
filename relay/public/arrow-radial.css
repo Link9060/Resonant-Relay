@@ -1,0 +1,24 @@
+/* Scoped to deliberate action controls, not navigation rails or every button. */
+:root { --ar-duration: 310ms; --ar-ease: cubic-bezier(.2,.72,.26,1); --ar-strength: 26%; }
+:root[data-arrow-adapt="bloom"] { --ar-duration: 420ms; --ar-ease: cubic-bezier(.22,.65,.24,1); --ar-strength: 30%; }
+:root[data-arrow-adapt="haven"] { --ar-duration: 380ms; --ar-strength: 19%; }
+:root[data-arrow-adapt="atelier"] { --ar-duration: 480ms; --ar-ease: cubic-bezier(.3,.05,.2,1); --ar-strength: 24%; }
+:root[data-arrow-adapt="pulse"] { --ar-duration: 200ms; --ar-ease: cubic-bezier(.1,.9,.2,1); --ar-strength: 36%; }
+[data-arrow-reveal] { isolation:isolate; position:relative; }
+[data-arrow-reveal]::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+  background:color-mix(in srgb,var(--arrow-accent-color,currentColor) var(--ar-strength),transparent);
+  clip-path:circle(0px at var(--ar-x,50%) var(--ar-y,50%));
+  transition:clip-path var(--ar-duration) var(--ar-ease);
+}
+[data-arrow-reveal="active"]:not(:disabled):not([aria-disabled="true"])::after {
+  clip-path:circle(var(--ar-r,150%) at var(--ar-x,50%) var(--ar-y,50%));
+}
+:root[data-arrow-adapt="bloom"] [data-arrow-reveal]::after,
+:root[data-arrow-adapt="pulse"] [data-arrow-reveal]::after {
+  background:linear-gradient(120deg,color-mix(in srgb,var(--arrow-accent-color,currentColor) var(--ar-strength),transparent),color-mix(in srgb,var(--arrow-accent-secondary-color,currentColor) var(--ar-strength),transparent));
+}
+:root[data-arrow-motion="reduce"] [data-arrow-reveal]::after,
+:root[data-arrow-experience="quiet"] [data-arrow-reveal]::after { transition:none; }
+@media(prefers-reduced-motion:reduce) { [data-arrow-reveal]::after { transition:none; } }
+@media(forced-colors:active) { [data-arrow-reveal]::after { display:none; } }

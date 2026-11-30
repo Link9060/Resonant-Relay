@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {reviseShellReferences,revisePlannerReferences} from './shell-revision.mjs';
+import {patchAtlasReveal} from './arrow-radial-atlas.mjs';
 
 const relay=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const work=path.join(relay,'.arrow-beta-build');
@@ -33,13 +34,15 @@ const waypoint=compile('Resonant-Waypoint','waypoint','NEXT_PUBLIC_WAYPOINT_BASE
 run(process.execPath,['--test','tests/account-safety.test.cjs','tests/daily-plan.test.cjs'],waypoint);
 run(process.execPath,['--test','tests/waypoint-workflow.test.cjs'],relay,{ARROW_WAYPOINT_SOURCE:waypoint});
 const atlas=source('Resonant-Field');run(process.execPath,['--test','tests/account-safety.test.mjs'],atlas);cpSync(path.join(atlas,'apps/explorer'),path.join(output,'arrow','atlas'),{recursive:true});
+const atlasOutput=path.join(output,'arrow','atlas','app.js');
+writeFileSync(atlasOutput,patchAtlasReveal(readFileSync(atlasOutput,'utf8')));
 const ravin=source('Project-R.A.V.I.N.-1.1');run(process.execPath,['--test','tests/arrow-account-safety.test.cjs'],ravin);run(process.execPath,['--test','tests/ravin-layout.test.cjs'],relay,{ARROW_RAVIN_SOURCE:ravin});run(process.execPath,['--test','tests/adapt-native-communication.test.cjs'],relay,{ARROW_RAVIN_SOURCE:ravin});cpSync(path.join(ravin,'ravin/public'),path.join(output,'arrow','ravin'),{recursive:true});
 run(process.execPath,['--test','tests/arrow-design-parity.test.cjs'],relay,{
  ARROW_ORBIT_SOURCE:orbit,ARROW_WAYPOINT_SOURCE:waypoint,
  ARROW_ATLAS_SOURCE:atlas,ARROW_RAVIN_SOURCE:ravin,
 });
 const common=path.join(output,'arrow');
-for(const name of ['arrow-shell.js','arrow-shell.css','arrow-quick-ravin.js','arrow-whats-new.js','arrow-release-log.json'])cpSync(path.join(relay,'public',name),path.join(common,name));
+for(const name of ['arrow-shell.js','arrow-shell.css','arrow-quick-ravin.js','arrow-whats-new.js','arrow-release-log.json','arrow-radial.js','arrow-radial.css'])cpSync(path.join(relay,'public',name),path.join(common,name));
 cpSync(path.join(relay,'public/arrow-beta-guard.js'),path.join(common,'arrow-beta-guard.js'));
 cpSync(path.join(ravin,'ravin/src/nextMove.js'),path.join(common,'next-move.js'));
 cpSync(path.join(ravin,'ravin/src/autoPlanner.js'),path.join(common,'autoPlanner.js'));
@@ -72,6 +75,8 @@ function injectWhatsNew(dir) {
  }
 }
 injectWhatsNew(output);
+function injectRadial(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())injectRadial(file);else if(entry.name.endsWith('.html')){const html=readFileSync(file,'utf8');writeFileSync(file,html.replace(/<\/head>/i,'<link rel="stylesheet" href="'+base+'/arrow-radial.css"><script defer src="'+base+'/arrow-radial.js"></script></head>'));}}}
+injectRadial(output);
 const betaPrefix='/Resonant-Relay';
 // Use content revisions so fresh markup cannot retain obsolete center stylesheets.
 function versionHtml(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){

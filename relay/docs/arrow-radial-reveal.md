@@ -1,0 +1,7 @@
+# Arrow radial reveal (beta only)
+
+The beta assembly loads one delegated interaction and stylesheet on all integrated pages. It uses Arrow's current accent, secondary accent, Adapt identity and motion preference, with a conservative tinted fill to keep labels readable. It does not change routing, authentication, permissions, or action callbacks. Atlas receives a guarded build-time canvas patch on the exact pinned source, including outward edge flow. Upstream module pins and production remain untouched.
+
+Existing controls: Atlas Add node, Build Atlas, Connect ARROW and Open source; Orbit destination arrival; Waypoint Capture, primary actions and new plan; Relay New conversation and login; RAVIN New chat; Adapt Apply; What's New acknowledgement. No dedicated Overdrive, Plus checkout, staff publish or standalone marketing CTA was identified in this beta; do not invent new action handlers. New controls can opt in with data-arrow-radial.
+
+Manual review: hover from each edge, move rapidly between controls, tab and shift-tab, touch tap, verify disabled states, try each Adapt identity and light/dark; review Atlas node hover and connected edges; confirm existing actions still run. Reduced motion must be immediate.
