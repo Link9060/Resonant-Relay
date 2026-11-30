@@ -101,6 +101,12 @@ function versionHtml(dir){for(const entry of readdirSync(dir,{withFileTypes:true
   }
 }}
 versionHtml(output);
+for(const dir of [output,path.join(common,'orbit'),path.join(common,'atlas'),path.join(common,'waypoint'),path.join(common,'ravin')]){
+  const entry=path.join(dir,'index.html');
+  if(!existsSync(entry))throw new Error('Missing radial review route: '+entry);
+  const html=readFileSync(entry,'utf8');
+  for(const asset of ['arrow-radial.js','arrow-radial.css'])if(!html.includes('/arrow/'+asset+'?v='))throw new Error('Missing versioned radial asset on '+entry+': '+asset);
+}
 writeFileSync(path.join(common,'version.json'),JSON.stringify({centers:manifest,shell:createHash('sha256').update(readFileSync(path.join(common,'arrow-shell.js'))).digest('hex').slice(0,12)},null,2));
 writeFileSync(path.join(output,'.nojekyll'),'');
 run(process.execPath,['scripts/validate-arrow-beta-assets.mjs'],relay);

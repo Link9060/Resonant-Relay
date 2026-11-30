@@ -83,7 +83,7 @@ export function NewChatDialog({ contacts }: { contacts: Contact[] }) {
       }}
     >
       <Dialog.Trigger asChild>
-        <button type="button" className="flex items-center gap-1.5 rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-canvas transition-all hover:opacity-90 active:scale-[0.97]">
+        <button type="button" data-arrow-radial="" className="flex items-center gap-1.5 rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-canvas transition-all hover:opacity-90 active:scale-[0.97]">
           <MessageCirclePlus size={16} />
           New
         </button>

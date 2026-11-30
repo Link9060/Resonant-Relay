@@ -14,8 +14,9 @@ export function patchAtlasReveal(source) {
     '    const dx=origin.x-p.x,dy=origin.y-p.y,d=Math.hypot(dx,dy);',
     '    const k=d>r?r/d:1, ox=p.x+dx*k, oy=p.y+dy*k;',
     '    ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.clip();',
-    '    ctx.fillStyle=constellationPalette().primary;ctx.globalAlpha=alpha*.55;',
+    '    ctx.fillStyle=isDarkTheme()?"#111217":"#fafafa";ctx.globalAlpha=alpha;',
     '    ctx.beginPath();ctx.arc(ox,oy,Math.max(.01,(r+Math.min(r,d))*(1-Math.pow(1-progress,3))),0,Math.PI*2);ctx.fill();ctx.restore();',
+    '    ctx.strokeStyle=constellationPalette().primary;ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(p.x,p.y,r+1,0,Math.PI*2);ctx.stroke();',
     '  }',
     '  ctx.beginPath();',
     '  ctx.arc(p.x,p.y,r + (selected ? 3.4 : hovered ? 3 : 2.2),0,Math.PI*2);'
